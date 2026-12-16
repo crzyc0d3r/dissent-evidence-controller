@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="652" viewBox="0 0 960 652" role="img" aria-labelledby="title description">
+  <title id="title">The controller tracks new evidence and stops before counting the triggering vote when patience is exhausted.</title>
+  <desc id="description">Resolve citations and visible votes for each turn. New evidence resets the streak. When no new facts appear, increment the streak and check patience before counting the answer. Stop before the triggering vote if patience runs out. Report counted votes and the trace.</desc>
+  <defs>
+    <style>
+      svg { --bg:#f8fafc; --frame:#cbd8e6; --fg:#152d48; --sub:#3b536b; --line:#59708b; --card:#fff; --end:#152d48; --on:#fff }
+      .green {color:#00786d} .blue {color:#2a5bc0} .amber {color:#b64d18} .violet {color:#6b51b8}
+      .neutral {color:var(--line)} .ink {color:var(--end)}
+      .page {fill:var(--bg)} .outline {stroke:var(--frame);stroke-width:2}
+      .line,.glyph {fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+      .return {stroke-dasharray:7 7}
+      .box {fill:var(--card);stroke:currentColor;stroke-opacity:.48;stroke-width:1.8}
+      .well {fill:currentColor;fill-opacity:.1}
+      text {font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-weight:650;fill:var(--fg)}
+      .main,.title,.mini {letter-spacing:-.3px} .body {font-weight:400;fill:var(--sub)}
+      .tag,.mini {fill:currentColor} .ink .box {fill:var(--end);stroke:none}
+      .ink text {fill:var(--on)} .ink .well {fill:var(--on);fill-opacity:.13} .ink use {color:var(--on)}
+      @media (prefers-color-scheme:dark) {
+        svg {--bg:#101b2a; --frame:#334960; --fg:#f1f5fc; --sub:#c0cfe2; --line:#abbfd7; --card:#1a2b41; --end:#dceaff; --on:#10213a}
+        .green {color:#5ddccb} .blue {color:#94bbff} .amber {color:#ffaf7c} .violet {color:#c2affe}
+      }
+    </style>
+    <g id="note" class="glyph"><path d="M8 6h32v26H22L8 43ZM15 15h18M15 23h12"/></g>
+    <g id="search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="stack" class="glyph"><path d="M3 14 24 4l21 10-21 10ZM3 24l21 10 21-10M3 34l21 10 21-10"/></g>
+    <g id="clock" class="glyph"><circle cx="24" cy="24" r="20"/><path d="M24 11v14l9 6"/></g>
+    <g id="list" class="glyph"><path d="m4 10 4 4 7-8m5 4h24M4 24l4 4 7-8m5 4h24M4 38l4 4 7-8m5 4h24"/></g>
+    <g id="bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+  </defs>
+  <rect class="page outline" x="1" y="1" width="958" height="650" rx="24"/>
+  <g class="neutral"><path d="M480 115V149" class="line"/><path d="M474 145h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M480 227V236q0 10 -10 10H278q-10 0 -10 10V261" class="line"/><path d="M262 257h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M480 227V236q0 10 10 10H682q10 0 10 10V261" class="line"/><path d="M686 257h12l-6 10Z" fill="currentColor"/></g>
+  <g class="green"><path d="M268 383V392q0 10 10 10H470q10 0 10 10V417" class="line"/><path d="M474 413h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M692 383V392q0 10 -10 10H490q-10 0 -10 10V417" class="line"/><path d="M474 413h12l-6 10Z" fill="currentColor"/></g>
+  <g class="neutral"><path d="M480 515V549" class="line"/><path d="M474 545h12l-6 10Z" fill="currentColor"/></g>
+  <g class="amber"><path d="M890 326H912q15 0 15 15V577q0 15 -15 15H808" class="line return"/><path d="M812 586v12l-11 -6Z" fill="currentColor"/><g transform="translate(927 459) rotate(90)"><rect class="page" x="-85.8" y="-14" width="171.6" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Patience reached</text></g></g>
+  <g class="green"><path d="M93 470H48q-15 0 -15 -15V85q0 -15 15 -15H152" class="line return"/><path d="M148 64v12l11 -6Z" fill="currentColor"/><g transform="translate(33 270) rotate(-90)"><rect class="page" x="-52.199999999999996" y="-14" width="104.39999999999999" height="28" rx="10"/><text x="0" y="6" class="tag" font-size="17" >Next turn</text></g></g>
+  <g class="ink"><rect class="box" x="162" y="26" width="636" height="88" rx="34"/><circle class="well" cx="208" cy="70" r="27"/><use xlink:href="#note" transform="translate(191 53) scale(0.71)"/><text x="511" y="66" class="main" font-size="25" >Read a speaker turn</text><text x="511" y="92" class="body" font-size="19" >Resolve citations and visible peer votes.</text></g>
+  <g class="green"><rect class="box" x="128" y="158" width="704" height="68" rx="16"/><circle class="well" cx="174" cy="192" r="27"/><use xlink:href="#search" transform="translate(157 175) scale(0.71)"/><text x="511" y="200" class="title" font-size="23" >Compare facts with the prior evidence pool</text></g>
+  <g class="green"><rect class="box" x="72" y="270" width="392" height="112" rx="16"/><circle class="well" cx="118" cy="326" r="27"/><use xlink:href="#stack" transform="translate(101 309) scale(0.71)"/><text x="299" y="322" class="title" font-size="23" >New evidence</text><text x="299" y="348" class="body" font-size="17.6" >Add new facts and reset the streak.</text></g>
+  <g class="amber"><rect class="box" x="496" y="270" width="392" height="112" rx="16"/><circle class="well" cx="542" cy="326" r="27"/><use xlink:href="#clock" transform="translate(525 309) scale(0.71)"/><text x="723" y="310" class="title" font-size="23" >Nothing new</text><text x="723" y="336" class="body" font-size="19" >Increase the streak and check</text><text x="723" y="360" class="body" font-size="19" >the patience limit.</text></g>
+  <g class="blue"><rect class="box" x="95" y="426" width="770" height="88" rx="16"/><circle class="well" cx="141" cy="470" r="27"/><use xlink:href="#list" transform="translate(124 453) scale(0.71)"/><text x="511" y="466" class="title" font-size="23" >Count the answer if present</text><text x="511" y="492" class="body" font-size="19" >Continue only if another turn is available within the cap.</text></g>
+  <g class="ink"><rect class="box" x="162" y="558" width="636" height="68" rx="34"/><circle class="well" cx="208" cy="592" r="27"/><use xlink:href="#bars" transform="translate(191 575) scale(0.71)"/><text x="511" y="600" class="main" font-size="25" >Report counted votes and the trace</text></g>
+</svg>
