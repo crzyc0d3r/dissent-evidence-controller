@@ -29,21 +29,7 @@ Each turn needs a unique string ID and speaker. Missing or blank answers abstain
 
 ## Decision rules
 
-```mermaid
-flowchart TD
-    A["Speaker turn"] --> B["Resolve citations and visible peer votes"]
-    B --> C["Compare facts with the prior evidence pool"]
-    C --> D{"Any novel fact?"}
-    D -->|Yes| E["Extend pool and reset streak"]
-    D -->|No| F["Increment streak"]
-    F --> G{"Patience reached?"}
-    G -->|Yes| H["Report prior votes and trace"]
-    G -->|No| I["Count answer if present"]
-    E --> I
-    I --> J{"Another turn within cap?"}
-    J -->|Yes| A
-    J -->|No| H
-```
+![The controller tracks new evidence and stops before counting the triggering vote when patience is exhausted.](docs/architecture.svg)
 
 1. Resolve each visible peer's most recent answer once. By default all prior peers are visible. With a strict majority exceeding half the visible votes, a changed answer is labeled **assimilation** when it matches that majority and **isolation** otherwise. Unchanged answers, first appearances and ambiguous majorities receive no label.
 2. Ignore exact repeats. Accept a valid fact into an empty pool. Otherwise its highest cosine similarity to any previously accepted fact must be strictly below `tau`. All facts in one turn share the same prior pool.
