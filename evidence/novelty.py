@@ -22,15 +22,21 @@ def bag_of_words(text: str) -> Vector:
 
 
 def cosine(left: Vector, right: Vector) -> float:
+    if bool in map(type, left.values()) or bool in map(type, right.values()):
+        raise ValueError("vector weights must be finite real numbers")
     dot = sum(x * right.get(key, 0.0) for key, x in left.items())
-    norm = sqrt(sum(x*x for x in left.values()) * sum(x*x for x in right.values()))
+    norm = sqrt(sum(x * x for x in left.values()) * sum(x * x for x in right.values()))
+    if norm == 0.0 or not isfinite(norm):
+        raise ValueError("vectors must have finite nonzero norms")
     return max(-1.0, min(1.0, dot / norm))
 
 
 class EvidencePool:
     def __init__(self, tau: float, encoder: Encoder = bag_of_words):
-        if not -1 <= tau <= 1:
+        if isinstance(tau, bool) or not isinstance(tau, (int, float)) or not -1 <= tau <= 1:
             raise ValueError("tau must be between -1 and 1")
+        if not callable(encoder):
+            raise ValueError("encoder must be callable")
         self.tau = tau
         self.encode = encoder
         self.sources: dict[str, str] = {}
@@ -60,8 +66,18 @@ class EvidencePool:
             if text in self.vectors or text in additions:
                 record.update(status="repeat", similarity=1.0)
                 continue
-            vector = dict(self.encode(text))
-            if not any(vector.values()) or not all(map(isfinite, vector.values())):
+            encoded = self.encode(text)
+            if not isinstance(encoded, Mapping):
+                raise ValueError(f"invalid encoding for {key!r}")
+            vector = dict(encoded)
+            if (
+                not vector
+                or not all(
+                    isinstance(v, (int, float)) and not isinstance(v, bool) and isfinite(v)
+                    for v in vector.values()
+                )
+                or not any(vector.values())
+            ):
                 raise ValueError(f"invalid encoding for {key!r}")
             score = max((cosine(vector, old) for old in self.vectors.values()), default=None)
             record["similarity"] = score
