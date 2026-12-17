@@ -1,7 +1,7 @@
 """Replay a bounded series of speaker turns and return an auditable decision."""
 
 from collections import Counter
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from itertools import islice
 
 from .novelty import Encoder, EvidencePool, bag_of_words
@@ -18,6 +18,8 @@ def label(value: object) -> str | None:
 
 def monitor(turns: Iterable[dict], *, tau: float = 0.8, patience: int = 2,
             cap: int = 30, encoder: Encoder = bag_of_words) -> dict:
+    if isinstance(turns, (str, bytes, bytearray, Mapping)) or not isinstance(turns, Iterable):
+        raise ValueError("turns must be an iterable of turn objects")
     if any(type(n) is not int or n < 1 for n in (patience, cap)):
         raise ValueError("patience and cap must be positive integers")
     pool = EvidencePool(tau, encoder)
